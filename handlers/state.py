@@ -5,6 +5,7 @@ class Anketa(BaseStateGroup):
     NAME = 'name'
     AGE = 'age'
     EMAIL = 'email'
+    PHONE = 'phone'
 
 def start_func(bot:Bot):
 
@@ -17,25 +18,39 @@ def start_func(bot:Bot):
     @bot.on.message(state = Anketa.NAME)
     async def get_name(message:Message):
 
-        name = message.text
-        await bot.state_dispenser.set(message.peer_id, Anketa.AGE, name = name)
+        data = message.state_peer.payload
+        data['name'] = message.text
+
+        await bot.state_dispenser.set(message.peer_id, Anketa.AGE, **data)
 
         await message.answer('Введите возраст')
 
     @bot.on.message(state = Anketa.AGE)
     async def get_age(message:Message):
 
-        age = message.text
-        await bot.state_dispenser.set(message.peer_id, Anketa.EMAIL,name = message.state_peer.payload['name'] , age = age)
+        data = message.state_peer.payload
+        data['age'] = message.text
+
+        await bot.state_dispenser.set(message.peer_id, Anketa.EMAIL, **data)
 
         await message.answer('Введите почту')
 
     @bot.on.message(state = Anketa.EMAIL)
     async def get_email(message:Message):
 
-        email = message.text
+        data = message.state_peer.payload
+        data['email'] = message.text
+
+        await bot.state_dispenser.set(message.peer_id, Anketa.PHONE, **data)
+
+        await message.answer('Введите номер телефона')
+
+    @bot.on.message(state = Anketa.PHONE)
+    async def get_phone(message:Message):
 
         data = message.state_peer.payload
-        await message.answer(f'Анкета заполнена! \n\nПроверьте ваши данные: \n— Имя: {data['name']} \n— Возраст: {data['age']} \n— Почта: {email}')
+        data['phone'] = message.text
+
+        await message.answer(f"Анкета заполнена! \n\nПроверьте ваши данные: \n— Имя: {data['name']} \n— Возраст: {data['age']} \n— Почта: {data['email']} \n— Телефон: {data['phone']}")
 
         await bot.state_dispenser.delete(message.peer_id)
