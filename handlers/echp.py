@@ -6,7 +6,7 @@ sys.path.append(str(Path(__file__).parent.parent))
 from vkbottle import Bot
 from vkbottle.bot import Message
 
-async def start_func(bot:Bot):
+async def echo_func(bot:Bot):
   
     @bot.on.message()
     async def echo_handlers(message:Message):

@@ -5,17 +5,17 @@ import aiohttp
 
 from dotenv import load_dotenv
 from vkbottle import Bot, AiohttpClient
-from handlers import action, task4
+from handlers import state, action
 
-from vkbottle_types.responses.messages import MessagesSendPeerIdsResponse
-from vkbottle_types.objects import MessagesSendUserIdsResponseItem
+# from vkbottle_types.responses.messages import MessagesSendPeerIdsResponse
+# from vkbottle_types.objects import MessagesSendUserIdsResponseItem
 
-MessagesSendPeerIdsResponse.model_rebuild(
-    force=True,
-    _types_namespace={
-        "MessagesSendUserIdsResponseItem": MessagesSendUserIdsResponseItem
-    }
-)
+# MessagesSendPeerIdsResponse.model_rebuild(
+#     force=True,
+#     _types_namespace={
+#         "MessagesSendUserIdsResponseItem": MessagesSendUserIdsResponseItem
+#     }
+# )
 
 load_dotenv()
 
@@ -35,12 +35,10 @@ async def main():
 
     bot = Bot(token=token)
     bot.api.http_client = http_client
-    action.action_func(bot)
+    # action.action_func(bot)
 
-    await task4.start_funс(bot)
+    state.start_func(bot)
+
     await bot.run_polling()
-
-
-
 if __name__ == "__main__":
     asyncio.run(main())
