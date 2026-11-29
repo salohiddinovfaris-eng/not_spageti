@@ -54,7 +54,15 @@ def start_func(bot:Bot):
 
         await bot.state_dispenser.set(message.peer_id, Anketa.SOCIAL_STATUS, **data)
 
-        await message.answer(f"Анкета заполнена! \n\nПроверьте ваши данные: \n— Имя: {data['name']} \n— Возраст: {data['age']} \n— Почта: {data['email']} \n— Телефон: {data['phone']}")
+        await message.answer('Введите ваш социальный статус например: работник, ученик, студент)')
+
+    @bot.on.message(state = Anketa.SOCIAL_STATUS)
+    async def get_status(message:Message):
+
+        data = message.state_peer.payload
+        data['social_status'] = message.text
+
+        await message.answer(f"Анкета заполнена! \n\nПроверьте ваши данные: \n— Имя: {data['name']} \n— Возраст: {data['age']} \n— Почта: {data['email']} \n— Телефон: {data['phone']} \n— Социальный статус: {data['social_status']}")
 
         await bot.state_dispenser.delete(message.peer_id)
 
