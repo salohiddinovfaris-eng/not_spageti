@@ -6,11 +6,11 @@ def action_func(bot):
     @bot.on.message(action = 'chat_invite_user')
     async def invite_user(message:Message):
 
-        user_id = message.action.member_id
+        user_id = message.m
         users = await message.ctx_api.users.get(user_ids = user_id)
         user = users[0]
 
-        await message.answer(f'Добро пожаловать в чат, {user.first_name}! 🏡✨')
+        await message.answer(f'Добро пожаловать в чат, {user.last_name}! 🏡✨')
 
     @bot.on.message(action = 'chat_kick_user')
     async def kick_user(message:Message):

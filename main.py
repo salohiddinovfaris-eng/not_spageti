@@ -5,7 +5,7 @@ import aiohttp
 
 from dotenv import load_dotenv
 from vkbottle import Bot, AiohttpClient
-from handlers import state, action, keyboard
+from handlers import state, action, keyboard, moderation1
 from keyboards import kb
 
 # from vkbottle_types.responses.messages import MessagesSendPeerIdsResponse
@@ -39,8 +39,8 @@ async def main():
     # action.action_func(bot)
     # state.start_func(bot)
     # await keyboard.start_func(bot)
-
-    keyboard.start_func(bot)
+    # keyboard.start_func(bot)
+    await moderation1.start_func(bot)
 
     await bot.run_polling()
 if __name__ == "__main__":
