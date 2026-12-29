@@ -36,11 +36,11 @@ async def main():
 
     bot = Bot(token=token)
     bot.api.http_client = http_client
-    # action.action_func(bot)
+    action.action_func(bot)
     # state.start_func(bot)
     # await keyboard.start_func(bot)
     # keyboard.start_func(bot)
-    await moderation1.start_func(bot)
+    # await moderation1.start_func(bot)
 
     await bot.run_polling()
 if __name__ == "__main__":
