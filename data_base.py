@@ -31,4 +31,4 @@ def get_status(db):
         COUNT(CASE WHEN kind = 'join' THEN 1 END),
         COUNT(DISTINCT CASE WHEN kind = 'violation' THEN  user_id END)
         FROM events 
-        """).fatchone()
+        """).fetchone()

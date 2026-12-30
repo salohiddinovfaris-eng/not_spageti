@@ -11,7 +11,7 @@ cur = conn.cursor()
 
 
 BAD_WORDS = ['67', 'дурак', 'тупой']
-ID_ADMIN = ['845063409']
+ID_ADMIN = [845063409]
 
 def bad_word(message:Message):
     words = re.findall(r"\W+",(message.text or "").lower())
@@ -34,17 +34,17 @@ def start_func(bot, db):
     @bot.on.message(payload={'action': 'rules'})
     async def rules(message:Message):
         record(db, 'button', message.from_id)
-        await message.answer('запрещено оскорблять участников, использовать ненормативную лексику и отправлять спам; необходимо уважать других участников.', keyboard=kb3.back_keyboard().get_json())
+        await message.answer('запрещено оскорблять участников, использовать ненормативную лексику и отправлять спам; необходимо уважать других участников.', keyboard=kb3.get_keyboard().get_json())
 
     @bot.on.message(payload={'action': 'moderation'})
     async def moderation(message:Message):
         record(db, 'button', message.from_id)
-        await message.answer(keyboard=kb3.moderation_kb().get_json())
+        await message.answer('Меню модерации', keyboard=kb3.moderation_kb().get_json())
 
     @bot.on.message(payload={'action': 'bad_words'})
     async def bad_words(message:Message):
         record(db, 'button', message.from_id)
-        await message.answer('Плохие слова:', BAD_WORDS)
+        await message.answer(f'Плохие слова: {BAD_WORDS}')
 
     @bot.on.message(payload={'action': 'statistic'})
     async def statistic(message:Message):
@@ -57,11 +57,15 @@ def start_func(bot, db):
 
         await message.answer(f' Статистика бота \n\n-Сообщения: {messages}\n -Нажатий: {buttons}\n-Нарушений: {violations}\n-Новых участников: {joins}\n-Уникальных нарушителей: {users}')
 
-    @bot.on.message(func=bad_word)
+    @bot.on.message()
     async def violation(message:Message):
-
         record(db, 'violation', message.from_id)
-        await message.answer('⚠️ Внимание! Ваше сообщение содержит запрещённое слово. Пожалуйста, соблюдайте правила сообщества')
+        words = re.findall(r"\W+",(message.text or "").lower())
+        for word in words:
+            if word in BAD_WORDS:
+                await message.answer('⚠️ Внимание! Ваше сообщение содержит запрещённое слово. Пожалуйста, соблюдайте правила сообщества')
+            else:
+                pass
 
     @bot.on.message(action='chat_invite_user')
     async def invite_user(message:Message):
@@ -73,3 +77,8 @@ def start_func(bot, db):
             record(db, 'join', user_id)
 
         await message.answer(f'Добро подаловать в чат {user.first_name}')
+
+    @bot.on.message(payload={'action':'help'})
+    async def help(message:Message):
+        record(db, 'button', message.from_id)
+        await message.answer('Я бот помощник обычным пользователям помогаю общатся ,а модерам следить')
