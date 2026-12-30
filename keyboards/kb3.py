@@ -1,4 +1,4 @@
-from vkbottle import Text, Callback, Keyboard, KeyboardButtonColor
+from vkbottle import Text, Keyboard, KeyboardButtonColor
 
 def get_keyboard():
     keyboard = Keyboard(one_time=False, inline=False)
@@ -24,5 +24,5 @@ def moderation_kb():
 
 def back_keyboard():
     keyboard = Keyboard(one_time=False, inline=False)
-    keyboard.add(Callback('Назад', payload={'action': 'back'}))
+    keyboard.add(Text('Назад', payload={'action': 'back'}))
     return keyboard
