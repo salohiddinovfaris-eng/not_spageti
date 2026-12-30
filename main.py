@@ -7,6 +7,7 @@ from dotenv import load_dotenv
 from vkbottle import Bot, AiohttpClient
 from handlers import state, action, keyboard, moderation1
 from keyboards import kb
+from data_base import init_db
 
 # from vkbottle_types.responses.messages import MessagesSendPeerIdsResponse
 # from vkbottle_types.objects import MessagesSendUserIdsResponseItem
@@ -36,12 +37,18 @@ async def main():
 
     bot = Bot(token=token)
     bot.api.http_client = http_client
-    action.action_func(bot)
-    # state.start_func(bot)
-    # await keyboard.start_func(bot)
-    # keyboard.start_func(bot)
-    # await moderation1.start_func(bot)
 
-    await bot.run_polling()
+    db = init_db()
+
+    try:
+        moderation1.start_func(bot, db)
+
+        await bot.run_polling()
+
+    finally:
+        db.close
+    # action.action_func(bot)
+
+    # await bot.run_polling()
 if __name__ == "__main__":
     asyncio.run(main())

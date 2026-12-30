@@ -10,7 +10,7 @@ def action_func(bot):
         users = await message.ctx_api.users.get(user_ids = user_id)
         user = users[0]
 
-        await message.answer(f'Добро пожаловать в чат, {user_id}! 🏡✨')
+        await message.answer(f'Добро пожаловать в чат, {user.first_name}! 🏡✨')
 
     @bot.on.message(action = 'chat_kick_user')
     async def kick_user(message:Message):
